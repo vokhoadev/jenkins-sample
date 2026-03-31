@@ -1,0 +1,50 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  flex: 1;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+  animation: spin 12s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hint {
+  max-width: 28rem;
+  line-height: 1.5;
+}
+
+.app button {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  color: var(--accent);
+  background: var(--accent-bg);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.app button:hover {
+  border-color: var(--accent-border);
+}
+
+.app button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
