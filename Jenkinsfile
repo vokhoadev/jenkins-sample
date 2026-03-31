@@ -3,6 +3,12 @@ pipeline {
   // agent any: chạy trên agent mặc định (Jenkins có Docker socket thì stage con có thể dùng image Node)
   agent any
 
+  // Tự kiểm tra Git theo lịch; có commit mới trên branch job đang theo → tự chạy (không cần bấm Build Now).
+  // Lần đầu sau khi thêm/sửa triggers: chạy Build Now một lần để Jenkins đăng ký lịch. 
+  triggers {
+    pollSCM('H/3 * * * *')
+  }
+
   options {
     // Giữ log build gọn, tránh treo pipeline
     timeout(time: 30, unit: 'MINUTES')
@@ -45,7 +51,3 @@ pipeline {
     }
   }
 }
-
-// docker compose build --no-cache
-// docker compose up -d
-// docker compose exec jenkins docker version
