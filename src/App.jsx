@@ -8,7 +8,7 @@ function App() {
   return (
     <main className="app">
       <img src={reactLogo} className="logo" alt="React" />
-      <h1>React Sample</h1>
+      <h1>React Sample - Lần 1</h1>
       <p className="hint">
         Sửa <code>src/App.jsx</code> và lưu — Vite sẽ hot reload.
       </p>
