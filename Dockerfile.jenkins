@@ -1,0 +1,9 @@
+# Jenkins LTS + Docker CLI: pipeline dùng `agent { docker { ... } }` cần lệnh `docker` trong container.
+# Trên Debian 13 (trixie), gói docker.io chỉ có dockerd — không có client; phải cài docker-cli.
+# Daemon vẫn là Docker trên máy host, gắn qua docker.sock trong docker-compose.yml.
+FROM jenkins/jenkins:lts
+USER root
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends docker-cli \
+  && rm -rf /var/lib/apt/lists/*
+USER jenkins
