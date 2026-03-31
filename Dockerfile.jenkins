@@ -7,3 +7,5 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends docker-cli \
   && rm -rf /var/lib/apt/lists/*
 USER jenkins
+
+# npm create vite@latest jenkins-app
